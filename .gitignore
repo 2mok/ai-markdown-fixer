@@ -1,0 +1,25 @@
+# Local browser/test artifacts
+.playwright-cli/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Node/package manager artifacts
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build/package outputs
+dist/
+build/
+*.zip
+*.crx
+
+# OS/editor metadata
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

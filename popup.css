@@ -1,0 +1,276 @@
+:root {
+  --bg: #0f172a;
+  --panel: #111c34;
+  --text: #e5ecff;
+  --muted: #90a2c8;
+  --on: #12c48b;
+  --off: #f56565;
+  --track: #2b3f69;
+  --ring: #73e0c0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 320px;
+  min-height: 430px;
+  font-family: "Segoe UI", "Apple SD Gothic Neo", sans-serif;
+  background: radial-gradient(circle at 15% 0%, #1d2f5f 0%, var(--bg) 55%);
+  color: var(--text);
+}
+
+.popup {
+  padding: 14px;
+}
+
+.title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 4px 0 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.card {
+  border: 1px solid #264074;
+  background: linear-gradient(180deg, #15244a 0%, var(--panel) 100%);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.card + .card {
+  margin-top: 10px;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.label-wrap {
+  min-width: 0;
+}
+
+.label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.state {
+  margin: 3px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.state-on {
+  color: var(--on);
+}
+
+.state-off {
+  color: var(--off);
+}
+
+.hint {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.status-hint:empty {
+  display: none;
+}
+
+.status-hint.state-on,
+.status-hint.state-off {
+  font-weight: 600;
+}
+
+.option-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(111, 143, 195, 0.28);
+}
+
+.option-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.option-help {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.button-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.action-button {
+  width: 100%;
+  border: 1px solid #5ad4b0;
+  border-radius: 10px;
+  padding: 9px 10px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: #071821;
+  background: #73e0c0;
+  cursor: pointer;
+}
+
+.secondary-button {
+  border-color: #4f72ad;
+  color: var(--text);
+  background: rgba(20, 36, 74, 0.92);
+}
+
+.action-button:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.action-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.field + .field {
+  margin-top: 10px;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.text-input {
+  width: 100%;
+  border: 1px solid #3d578a;
+  border-radius: 10px;
+  padding: 9px 10px;
+  font: inherit;
+  color: var(--text);
+  background: rgba(8, 15, 34, 0.7);
+  outline: none;
+}
+
+.text-input::placeholder {
+  color: #7287b2;
+}
+
+.text-input:focus {
+  border-color: #6ca7ff;
+  box-shadow: 0 0 0 2px rgba(115, 224, 192, 0.18);
+}
+
+.text-input:disabled {
+  opacity: 0.7;
+}
+
+.number-input-wrap {
+  position: relative;
+}
+
+.number-input {
+  padding-right: 34px;
+}
+
+.number-input::-webkit-outer-spin-button,
+.number-input::-webkit-inner-spin-button {
+  margin: 0;
+}
+
+.input-unit {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.switch {
+  position: relative;
+  width: 50px;
+  height: 30px;
+  flex: 0 0 auto;
+}
+
+.small-switch {
+  width: 44px;
+  height: 26px;
+}
+
+.switch input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background: var(--track);
+  border: 1px solid #46619a;
+  border-radius: 999px;
+  transition: 0.18s ease;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  left: 3px;
+  top: 3px;
+  border-radius: 50%;
+  background: #d8e5ff;
+  transition: transform 0.18s ease;
+}
+
+.switch input:checked + .slider {
+  background: #1f9f7a;
+  border-color: #5ad4b0;
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(20px);
+}
+
+.small-switch .slider::before {
+  width: 18px;
+  height: 18px;
+}
+
+.small-switch input:checked + .slider::before {
+  transform: translateX(18px);
+}
+
+.switch input:focus-visible + .slider {
+  box-shadow: 0 0 0 2px var(--ring);
+}

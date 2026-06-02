@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Markdown Fixer</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <h1 class="title">Markdown Fixer</h1>
+      <p class="subtitle">AI 응답 렌더링 보정 및 개요</p>
+
+      <section class="card" aria-label="확장 기능 설정">
+        <div class="card-head">
+          <div class="label-wrap">
+            <p class="label">자동 보정</p>
+            <p id="stateText" class="state state-on">ON</p>
+          </div>
+
+          <label class="switch" for="enabledToggle">
+            <input id="enabledToggle" type="checkbox" checked />
+            <span class="slider" aria-hidden="true"></span>
+          </label>
+        </div>
+
+        <p id="hintText" class="hint">현재 탭에서 출력 보정을 적용합니다.</p>
+
+        <div class="option-list" aria-label="세부 기능 설정">
+          <div class="option-row">
+            <div class="label-wrap">
+              <p class="label">KaTeX 적용</p>
+              <p class="option-help">수식은 KaTeX 우선, 실패 시 기본 렌더링을 사용합니다.</p>
+            </div>
+            <label class="switch small-switch" for="katexToggle">
+              <input id="katexToggle" type="checkbox" checked />
+              <span class="slider" aria-hidden="true"></span>
+            </label>
+          </div>
+
+          <div class="option-row">
+            <div class="label-wrap">
+              <p class="label">개요 표시</p>
+              <p class="option-help">답변 또는 등록한 본문 영역의 개요 패널을 표시합니다.</p>
+            </div>
+            <label class="switch small-switch" for="outlineToggle">
+              <input id="outlineToggle" type="checkbox" checked />
+              <span class="slider" aria-hidden="true"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="현재 페이지 적용">
+        <div class="card-head">
+          <div class="label-wrap">
+            <p class="label">현재 페이지</p>
+            <p id="domainStateText" class="state">확인 중</p>
+          </div>
+        </div>
+
+        <p id="currentHostText" class="hint">도메인을 확인하고 있습니다.</p>
+
+        <div class="button-row">
+          <button id="domainToggleButton" class="action-button" type="button" disabled>
+            이 페이지에서 적용
+          </button>
+          <button id="manualApplyButton" class="action-button" type="button" disabled>
+            개요 생성 및 적용
+          </button>
+          <button id="frameSelectButton" class="action-button secondary-button" type="button" disabled>
+            질문/답변 영역 선택
+          </button>
+        </div>
+
+        <p id="manualApplyStatus" class="hint status-hint" aria-live="polite"></p>
+      </section>
+
+      <section class="card" aria-label="폰트 설정">
+        <div class="field">
+          <label class="field-label" for="textFontInput">일반 텍스트 폰트</label>
+          <input
+            id="textFontInput"
+            class="text-input"
+            type="text"
+            placeholder='예: Pretendard, "Apple SD Gothic Neo", sans-serif'
+            spellcheck="false"
+          />
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="mathFontInput">수식 폰트</label>
+          <input
+            id="mathFontInput"
+            class="text-input"
+            type="text"
+            placeholder='예: Cambria Math, "STIX Two Math", serif'
+            spellcheck="false"
+          />
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="fontSizeInput">폰트 크기</label>
+          <div class="number-input-wrap">
+            <input
+              id="fontSizeInput"
+              class="text-input number-input"
+              type="number"
+              min="10"
+              max="36"
+              step="1"
+              placeholder="예: 16"
+              inputmode="numeric"
+            />
+            <span class="input-unit">px</span>
+          </div>
+        </div>
+
+        <p class="hint">비워두면 사이트 기본 폰트를 유지합니다. 입력값은 즉시 저장됩니다.</p>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
